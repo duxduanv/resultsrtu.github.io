@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RTU Result</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Header */
+.header {
+    background-color: #1f3f5b;
+    color: white;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-left img {
+    width: 55px;
+    height: 55px;
+    margin-right: 15px;
+}
+
+.header-text {
+    line-height: 1.2;
+}
+
+.header-text h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.header-text span {
+    font-size: 14px;
+}
+
+.logout {
+    background-color: orange;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Container */
+.container {
+    background: #fff;
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+/* Title Bar */
+.title-bar {
+    background: #e9ecef;
+    padding: 10px;
+    border-left: 4px solid orange;
+    font-weight: bold;
+}
+
+/* Form Layout */
+.form {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.column {
+    width: 48%;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: inline-block;
+    width: 160px;
+}
+
+input, select {
+    padding: 7px;
+    width: 230px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Notes */
+.note {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #1f3f5b;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #163247;
+}
+
+/* Result */
+#result {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+}
+
+#result img {
+    width: 70%;
+    border: 2px solid #333;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+
+    <div class="header-left">
+        <!-- Replace logo.png with your logo -->
+        <img src="logo.png" alt="RTU Logo">
+
+        <div class="header-text">
+            <h1>Rajasthan Technical University</h1>
+            <span>राजस्थान तकनीकी विश्वविद्यालय</span>
+        </div>
+    </div>
+
+    <button class="logout">Logout</button>
+
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <div class="title-bar">DOWNLOAD RESULT</div>
+
+    <div class="form">
+        
+        <!-- LEFT -->
+        <div class="column">
+            <div class="form-group">
+                <label>Session :</label>
+                <select>
+    <option>-- Select Session --</option>
+    <option>2024-25</option>
+    <option>2025-26</option>
+</select>
+            </div>
+
+            <div class="form-group">
+                <label>Degree :</label>
+                <select>
+    <option>-- Select Degree --</option>
+    <option>B.Tech</option>
+    <option>BBA</option>
+    <option>M.Tech</option>
+    <option>PhD</option>
+</select>
+            </div>
+
+            <div class="form-group">
+                <label>Roll No. :</label>
+                <input type="text" id="roll">
+            </div>
+
+            <div class="form-group">
+                <label>Father's Name :</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="column">
+            <div class="form-group">
+                <label>Exam Category :</label>
+                <select>
+    <option>-- Select Exam Category --</option>
+    <option>Main</option>
+    <option>Back</option>
+</select>
+            </div>
+
+            <div class="form-group">
+                <label>Semester :</label>
+                <select>
+    <option>-- Select Semester --</option>
+    <option>3rd Semester</option>
+    <option>5th Semester</option>
+</select>
+            </div>
+
+            <div class="form-group">
+                <label>Mother's Name :</label>
+                <input type="text">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NOTES -->
+    <div class="note">
+        Note : Please enter at least the first 4 characters of your mother's or father's name.
+    </div>
+    <div class="note">
+        Note : In case of 1. "UM" - Result will be declared after University decision published.
+    </div>
+    <div class="note">
+        Note : In case of 2. "RW" - Result will be declared after deficiency is cleared.
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+        <button onclick="showResult()">DOWNLOAD</button>
+        <button onclick="resetForm()">RESET</button>
+    </div>
+
+    <!-- RESULT IMAGE -->
+    <div id="result">
+        <h3>Your Result</h3>
+        <img src="resulty.jpg" alt="Result">
+    </div>
+
+</div>
+
+<script>
+function showResult() {
+    let roll = document.getElementById("roll").value;
+
+    if (roll === "") {
+        alert("Enter Roll Number");
+        return;
+    }
+
+    document.getElementById("result").style.display = "block";
+}
+
+function resetForm() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>
